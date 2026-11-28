@@ -26,7 +26,11 @@ def train_model(X_train: np.ndarray, y_train: np.ndarray) -> RandomForestClassif
     model : RandomForestClassifier
         Trained machine learning model.
     """
-    model = RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=-1)
+    # min_samples_leaf=5 keeps the trees small (~25x smaller file than the
+    # default) without hurting test F1.
+    model = RandomForestClassifier(
+        min_samples_leaf=5, random_state=RANDOM_STATE, n_jobs=-1
+    )
     model.fit(X_train, y_train)
     return model
 
@@ -94,7 +98,7 @@ def save_model(
     """
     model_dir = Path(model_dir)
     model_dir.mkdir(parents=True, exist_ok=True)
-    joblib.dump(model, model_dir / MODEL_FILE)
+    joblib.dump(model, model_dir / MODEL_FILE, compress=3)
     joblib.dump(encoder, model_dir / ENCODER_FILE)
     joblib.dump(lb, model_dir / LB_FILE)
 

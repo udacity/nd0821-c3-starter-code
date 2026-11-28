@@ -24,6 +24,7 @@ dependencies = [
     "scikit-learn>=1.7.2",
     # ML fairness
     "aequitas>=1.0",
+    "joblib>=1.6.0",
 ]
 
 [build-system]
@@ -58,3 +59,7 @@ dev = [
     "ruff>=0.17.6",
     "mypy>=2.4.1",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

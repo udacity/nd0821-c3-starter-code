@@ -7,8 +7,9 @@ RAW_DATA_PATH = PROJECT_ROOT / "data" / "census.csv"
 CLEAN_DATA_PATH = PROJECT_ROOT / "data" / "census_clean.csv"
 
 
-def clean_csv(raw_path: Path = RAW_DATA_PATH,
-              clean_path: Path = CLEAN_DATA_PATH) -> Path:
+def clean_csv(
+    raw_path: Path = RAW_DATA_PATH, clean_path: Path = CLEAN_DATA_PATH
+) -> Path:
     """Remove all spaces from a CSV file and write the result to a new file.
 
     The raw census data has a space after every comma, which ends up in

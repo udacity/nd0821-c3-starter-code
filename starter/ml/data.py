@@ -1,12 +1,17 @@
 import numpy as np
+import pandas as pd
 from sklearn.preprocessing import LabelBinarizer, OneHotEncoder
 
 
 def process_data(
-    X, categorical_features=[], label=None, training=True,
-    encoder=None, lb=None
-):
-    """ Process the data used in the machine learning pipeline.
+    X: pd.DataFrame,
+    categorical_features: list[str] | None = None,
+    label: str | None = None,
+    training: bool = True,
+    encoder: OneHotEncoder | None = None,
+    lb: LabelBinarizer | None = None,
+) -> tuple[np.ndarray, np.ndarray, OneHotEncoder, LabelBinarizer]:
+    """Process the data used in the machine learning pipeline.
 
     Uses one hot encoding for categorical features and a label binarizer
     for the labels. This can be used in either training or
@@ -21,7 +26,8 @@ def process_data(
         Dataframe containing the features and label. Columns in
         `categorical_features`
     categorical_features: list[str]
-        List containing the names of the categorical features (default=[])
+        List containing the names of the categorical features. If None, no
+        features are treated as categorical (default=None)
     label : str
         Name of the label column in `X`. If None, then an empty array will be
         returned for y (default=None)
@@ -45,6 +51,8 @@ def process_data(
         Trained LabelBinarizer if training is True, otherwise returns the
         binarizer passed in.
     """
+    if categorical_features is None:
+        categorical_features = []
 
     if label is not None:
         y = X[label]
@@ -61,12 +69,16 @@ def process_data(
         X_categorical = encoder.fit_transform(X_categorical)
         y = lb.fit_transform(y.values).ravel()
     else:
+        if encoder is None:
+            raise ValueError("`encoder` is required when training=False.")
         X_categorical = encoder.transform(X_categorical)
-        try:
+        # Only binarize labels if they are present (not the case at inference).
+        if label is not None:
+            if lb is None:
+                raise ValueError(
+                    "`lb` is required when training=False and a label is given."
+                )
             y = lb.transform(y.values).ravel()
-        # Catch the case where y is None because we're doing inference.
-        except AttributeError:
-            pass
 
     X = np.concatenate([X_continuous, X_categorical], axis=1)
     return X, y, encoder, lb

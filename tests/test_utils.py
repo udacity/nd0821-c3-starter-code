@@ -6,8 +6,7 @@ from starter.utils import clean_csv
 def test_clean_csv_removes_spaces(tmp_path):
     raw = tmp_path / "raw.csv"
     raw.write_text(
-        "age, workclass, education-num, salary\n"
-        "39, State-gov, 13, <=50K\n",
+        "age, workclass, education-num, salary\n39, State-gov, 13, <=50K\n",
         encoding="utf-8",
     )
 

@@ -1,0 +1,44 @@
+[project]
+name = "nd0821-c3-starter-code"
+version = "0.1.0"
+description = "Starter code for deploying an ML model with FastAPI (Udacity nd0821, project 3)"
+readme = "README.md"
+requires-python = ">=3.13"
+# Lower bounds are the versions from requirements.txt; exact pins live in uv.lock.
+dependencies = [
+    # Web framework and server
+    "fastapi>=0.117.1",
+    "uvicorn[standard]>=0.36.0",
+    "python-multipart>=0.0.20",
+    # Data validation
+    "pydantic>=2.11.9",
+    # HTTP clients
+    "httpx>=0.28.1",
+    "requests>=2.32.5",
+    "httplib2>=0.31.0",
+    # Data science
+    "pandas>=2.3.2",
+    "numpy>=2.3.3",
+    "matplotlib>=3.10.6",
+    "seaborn>=0.13.2",
+    "scikit-learn>=1.7.2",
+    # ML fairness
+    "aequitas>=1.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["starter*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "flake8>=7.0",
+    "jupyter>=1.1.1",
+    "ipykernel>=6.30.1",
+    "nbformat>=5.10.4",
+]

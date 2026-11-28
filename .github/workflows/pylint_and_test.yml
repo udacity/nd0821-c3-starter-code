@@ -43,7 +43,7 @@ jobs:
           uv run ruff check .
 
       - name: Type check with mypy
-        run: uv run mypy starter tests main.py
+        run: uv run mypy starter tests main.py live_post.py
 
       - name: Test with pytest
         run: uv run pytest

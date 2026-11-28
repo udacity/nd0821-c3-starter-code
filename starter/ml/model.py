@@ -7,11 +7,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import fbeta_score, precision_score, recall_score
 from sklearn.preprocessing import LabelBinarizer, OneHotEncoder
 
+from starter.config import ENCODER_FILE, LABEL, LB_FILE, MODEL_FILE, RANDOM_STATE
 from starter.ml.data import process_data
-
-MODEL_FILE = "model.pkl"
-ENCODER_FILE = "encoder.pkl"
-LB_FILE = "lb.pkl"
 
 
 def train_model(X_train: np.ndarray, y_train: np.ndarray) -> RandomForestClassifier:
@@ -29,7 +26,7 @@ def train_model(X_train: np.ndarray, y_train: np.ndarray) -> RandomForestClassif
     model : RandomForestClassifier
         Trained machine learning model.
     """
-    model = RandomForestClassifier(random_state=42, n_jobs=-1)
+    model = RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=-1)
     model.fit(X_train, y_train)
     return model
 
@@ -131,7 +128,7 @@ def compute_slice_metrics(
     categorical_features: list[str],
     encoder: OneHotEncoder,
     lb: LabelBinarizer,
-    label: str = "salary",
+    label: str = LABEL,
 ) -> pd.DataFrame:
     """Compute metrics for each unique value of `feature` (held fixed).
 

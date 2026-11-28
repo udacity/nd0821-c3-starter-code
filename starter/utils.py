@@ -2,9 +2,7 @@
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RAW_DATA_PATH = PROJECT_ROOT / "data" / "census.csv"
-CLEAN_DATA_PATH = PROJECT_ROOT / "data" / "census_clean.csv"
+from starter.config import CLEAN_DATA_PATH, PROJECT_ROOT, RAW_DATA_PATH
 
 
 def clean_csv(
